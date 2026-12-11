@@ -1,0 +1,6 @@
+{
+  "name": "AI Doctor",
+  "description": "Health education and cautious guidance to help you find appropriate care, connect with verified doctors, and explore health resources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

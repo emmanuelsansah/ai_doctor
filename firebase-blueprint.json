@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and patient medical summary stored privately per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "name": { "type": "string", "description": "Display name." },
+        "email": { "type": "string", "description": "Email address." },
+        "role": { "type": "string", "enum": ["patient", "doctor"] },
+        "countryCode": { "type": "string" },
+        "premiumActive": { "type": "boolean" },
+        "premiumExpiresAt": { "type": "string" },
+        "specialty": { "type": "string" },
+        "qualifications": { "type": "string" },
+        "regNumber": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "bio": { "type": "string" },
+        "allergies": { "type": "array" },
+        "existingConditions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "email", "role", "premiumActive", "allergies", "existingConditions", "createdAt", "updatedAt"]
+    },
+    "DoctorProfile": {
+      "title": "DoctorProfile",
+      "description": "Public doctor directory entry with verification status managed by admin.",
+      "type": "object",
+      "properties": {
+        "doctorId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "specialty": { "type": "string" },
+        "qualifications": { "type": "string" },
+        "regNumber": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "bio": { "type": "string" },
+        "availability": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doctorId", "fullName", "specialty", "qualifications", "contactNumber", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "MedicationRecord": {
+      "title": "MedicationRecord",
+      "description": "Patient medication schedule and daily adherence tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "scheduleTime": { "type": "string" },
+        "frequency": { "type": "string" },
+        "active": { "type": "boolean" },
+        "takenToday": { "type": "boolean" },
+        "lastTakenDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "dosage", "scheduleTime", "frequency", "active", "takenToday", "createdAt", "updatedAt"]
+    },
+    "VitalRecord": {
+      "title": "VitalRecord",
+      "description": "Patient logged health vital measurement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "value": { "type": "string" },
+        "unit": { "type": "string" },
+        "status": { "type": "string", "enum": ["Normal", "Watch", "High"] },
+        "notes": { "type": "string" },
+        "recordedAtLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "value", "unit", "status", "recordedAtLabel", "createdAt", "updatedAt"]
+    },
+    "MedicalReportRecord": {
+      "title": "MedicalReportRecord",
+      "description": "AI-explained medical report summary stored per patient.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "reportDate": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["image", "pdf", "text"] },
+        "summary": { "type": "string" },
+        "keyFindings": { "type": "array" },
+        "abnormalFindings": { "type": "array" },
+        "questionsForDoctor": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "reportDate", "sourceType", "summary", "keyFindings", "abnormalFindings", "questionsForDoctor", "createdAt", "updatedAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Doctor Access Pass payment transaction receipt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reference": { "type": "string" },
+        "amountMinor": { "type": "integer" },
+        "currency": { "type": "string" },
+        "planName": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["success", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reference", "amountMinor", "currency", "planName", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "CareRequest": {
+      "title": "CareRequest",
+      "description": "Consent-based care request between patient and doctor.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientEmail": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "specialty": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "message": { "type": "string" },
+        "shareHealthProfile": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "replied", "connected", "declined"] },
+        "doctorReply": { "type": "string" },
+        "repliedAtLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "patientName", "patientEmail", "doctorId", "doctorName", "specialty", "contactNumber", "message", "shareHealthProfile", "status", "createdAt", "updatedAt"]
+    },
+    "AppointmentRecord": {
+      "title": "AppointmentRecord",
+      "description": "Scheduled consultation between patient and doctor.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "specialty": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "reason": { "type": "string" },
+        "consultationType": { "type": "string", "enum": ["In-Person", "Video / Phone"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "cancelled", "completed"] },
+        "doctorNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "patientName", "doctorId", "doctorName", "specialty", "date", "time", "reason", "consultationType", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private chat thread metadata between patient and doctor.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "specialty": { "type": "string" },
+        "doctorPhone": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAtLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "patientName", "doctorId", "doctorName", "specialty", "memberUids", "lastMessage", "lastMessageAtLabel", "createdAt", "updatedAt"]
+    },
+    "ChatThreadMessage": {
+      "title": "ChatThreadMessage",
+      "description": "Individual message inside a patient-doctor conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "sentAtLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "memberUids", "text", "sentAtLabel", "createdAt"]
+    },
+    "SharedHealthProfile": {
+      "title": "SharedHealthProfile",
+      "description": "Patient-consented medical summary shared with a specific doctor.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "allergies": { "type": "array" },
+        "existingConditions": { "type": "array" },
+        "vitalsSummary": { "type": "string" },
+        "medicationsSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "patientName", "doctorId", "memberUids", "allergies", "existingConditions", "vitalsSummary", "medicationsSummary", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles."
+    },
+    "/users/{userId}/medications/{medId}": {
+      "schema": { "$ref": "#/entities/MedicationRecord" },
+      "description": "Patient medication schedules."
+    },
+    "/users/{userId}/vitals/{vitalId}": {
+      "schema": { "$ref": "#/entities/VitalRecord" },
+      "description": "Patient logged vitals."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MedicalReportRecord" },
+      "description": "Patient AI-analyzed medical reports."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Patient pass payment receipts."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/DoctorProfile" },
+      "description": "Doctor directory profiles."
+    },
+    "/careRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CareRequest" },
+      "description": "Patient-to-doctor care requests."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/AppointmentRecord" },
+      "description": "Patient-doctor consultations."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Patient-doctor chat threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatThreadMessage" },
+      "description": "Messages within a patient-doctor conversation."
+    },
+    "/sharedProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/SharedHealthProfile" },
+      "description": "Consented patient health snapshots shared with a doctor."
+    }
+  }
+}
