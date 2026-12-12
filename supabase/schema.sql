@@ -426,6 +426,25 @@ CREATE POLICY shared_profiles_delete ON public.shared_profiles FOR DELETE
   USING (patient_id = (auth.uid())::text OR public.is_admin());
 
 -- ============================================================================
+-- EXPLICIT ROLE GRANTS (Required when tables are created via SQL Editor)
+-- ============================================================================
+GRANT USAGE ON SCHEMA public TO authenticated;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon;
+
+GRANT SELECT, INSERT, UPDATE ON public.users TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.doctors TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.medications TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.vitals TO authenticated;
+GRANT SELECT, INSERT, DELETE ON public.reports TO authenticated;
+GRANT SELECT, INSERT ON public.transactions TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.care_requests TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.appointments TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.conversations TO authenticated;
+GRANT SELECT, INSERT ON public.chat_messages TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.shared_profiles TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
+
+-- ============================================================================
 -- SEED VERIFIED GHANA DOCTORS
 -- ============================================================================
 INSERT INTO public.doctors (
